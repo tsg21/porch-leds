@@ -3,7 +3,6 @@
 #include <ArduinoOTA.h>
 #include <FastLED.h>
 #include <arduino.h>
-#include <limits.h>
 
 #include "mqtt.h"
 #include "patterns.h"
@@ -59,15 +58,9 @@ void setup() {
   Serial.println("LED control running...");
 }
 
-ulong elapsedMicros(ulong since) {
-  ulong microsNow = micros();
-  ulong elapsed = microsNow - lastUpdateMicros;
-  if (elapsed < 0) {
-    // clock has overflowed
-    elapsed += ULONG_MAX;
-  }
-  return elapsed;
-}
+// Microseconds since `since`. micros() wraps roughly every 71 minutes, but
+// unsigned subtraction still gives the correct elapsed time across the wrap.
+ulong elapsedMicros(ulong since) { return micros() - since; }
 
 void loop() {
   static ulong totalRenderElapsed = 0;
