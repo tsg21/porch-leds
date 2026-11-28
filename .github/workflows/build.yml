@@ -1,0 +1,47 @@
+name: Build
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Cache PlatformIO
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.platformio
+            ~/.cache/pip
+          key: pio-${{ runner.os }}-${{ hashFiles('platformio.ini') }}
+
+      - name: Install PlatformIO
+        run: pip install --upgrade platformio
+
+      # include/secrets.h is gitignored, so CI builds against placeholder values.
+      - name: Create placeholder secrets.h
+        run: |
+          cat > include/secrets.h <<'H'
+          #pragma once
+          #define WIFI_SSID "ci-placeholder"
+          #define WIFI_PASSWORD "ci-placeholder"
+          #define MQTT_HOST "localhost"
+          #define MQTT_PORT 1883
+          #define MQTT_USER "ci-placeholder"
+          #define MQTT_PASSWORD "ci-placeholder"
+          H
+
+      - name: Build firmware
+        run: pio run
+
+      # The simulator Makefile compiles FastLED from .pio/libdeps, so it must run after pio run.
+      - name: Build simulator library
+        working-directory: simulation
+        run: make
