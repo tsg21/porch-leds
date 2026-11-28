@@ -27,16 +27,7 @@ jobs:
 
       # include/secrets.h is gitignored, so CI builds against placeholder values.
       - name: Create placeholder secrets.h
-        run: |
-          cat > include/secrets.h <<'H'
-          #pragma once
-          #define WIFI_SSID "ci-placeholder"
-          #define WIFI_PASSWORD "ci-placeholder"
-          #define MQTT_HOST "localhost"
-          #define MQTT_PORT 1883
-          #define MQTT_USER "ci-placeholder"
-          #define MQTT_PASSWORD "ci-placeholder"
-          H
+        run: cp include/secrets_sample.h include/secrets.h
 
       - name: Build firmware
         run: pio run
