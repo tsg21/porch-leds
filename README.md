@@ -23,6 +23,10 @@ Various patterns can be shown. Each pattern is an implementation of `PatternRend
 
 The render method of the pattern renderer is called once every 20ms.
 
+# Building
+
+WiFi and MQTT credentials live in `include/secrets.h`, which is gitignored. To set it up, copy `include/secrets_sample.h` to `include/secrets.h` and fill in your values. Then build with `pio run`.
+
 # Simulation
 
 The `simulation/` folder contains python code to run a simulation of the real LED string. This is set up to use pipenv:
