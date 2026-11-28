@@ -1,7 +1,7 @@
 #include <ArduinoOTA.h>
 #include <AsyncMqttClient.h>
 #include <WiFi.h>
-#include <arduino.h>
+#include <Arduino.h>
 
 #include <functional>
 #include <iostream>

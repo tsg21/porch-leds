@@ -2,7 +2,7 @@
 
 #include <ArduinoOTA.h>
 #include <FastLED.h>
-#include <arduino.h>
+#include <Arduino.h>
 
 #include "mqtt.h"
 #include "patterns.h"
