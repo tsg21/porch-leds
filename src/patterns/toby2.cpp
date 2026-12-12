@@ -12,6 +12,11 @@
 #define BOUNCE_SPEED 1
 #define MAX_BLOBS 20
 
+// Helper types live in an anonymous namespace so they cannot clash with
+// same-named types in other pattern files (a clash is an ODR violation:
+// the linker silently keeps one file's methods for both).
+namespace {
+
 struct Blob {
   int position;
   int size;
@@ -20,6 +25,8 @@ struct Blob {
   bool active;
   bool moving_left;  // true = left direction, false = right direction
 };
+
+}  // namespace
 
 void Toby2::render(CRGB* leds) {
   // Blobs flow outward from the center point (LED 213)

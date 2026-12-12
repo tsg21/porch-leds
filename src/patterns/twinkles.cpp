@@ -6,6 +6,11 @@
 
 #include "patterns.h"
 
+// Helper types live in an anonymous namespace so they cannot clash with
+// same-named types in other pattern files (a clash is an ODR violation:
+// the linker silently keeps one file's methods for both).
+namespace {
+
 class Twinkle2 : public MultiPatternItem {
  private:
   int pos;
@@ -85,6 +90,8 @@ class RainbowTwinkle : public MultiPatternItem {
     leds[pos].setHSV(hue, 255, 255);
   }
 };
+
+}  // namespace
 
 class Twinkles::Impl {
  private:
