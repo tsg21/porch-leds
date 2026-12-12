@@ -45,7 +45,7 @@ All patterns inherit from `PatternRenderer` (defined in `include/led_common.h`):
 
 ### Adding a New Pattern
 
-1. Create implementation in `src/patterns/<name>.cpp`
+1. Create implementation in `src/patterns/<name>.cpp`, with any helper types in an anonymous namespace (see Code Standards)
 2. Declare pattern class in `include/patterns.h`:
    - Use `PATTERN_INSTANCE(Name)` for simple patterns
    - Use `COMPLEX_PATTERN_INSTANCE(Name)` for patterns with private implementation (pimpl idiom)
@@ -86,6 +86,7 @@ For patterns composed of multiple independent items (e.g., snowflakes):
 - C++17 (`-std=gnu++2a` in platformio.ini)
 - FastLED 3.9.7 for LED control
 - Use `CRGB` type for color values
+- In pattern `.cpp` files, put every helper class, struct, function and global inside an anonymous `namespace { ... }`. Only the pattern class declared in `include/patterns.h` should have external linkage. Two files that each define a global class with the same name (e.g. `Twinkle2`, `Blob`) break the One Definition Rule: the linker silently keeps one file's methods for both, with no error or warning. This once made Twinkles run TobyTwinkles' code.
 
 ## LED Layout
 

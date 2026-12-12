@@ -13,6 +13,11 @@ static const int sideLength = 214;
 
 bool inLedRange(int index) { return index >= 0 && index < NUM_LEDS; }
 
+// Helper types live in an anonymous namespace so they cannot clash with
+// same-named types in other pattern files (a clash is an ODR violation:
+// the linker silently keeps one file's methods for both).
+namespace {
+
 class Snowflake {
  private:
   uint16_t accuPos;
@@ -57,6 +62,8 @@ class Snowflake {
     }
   }
 };
+
+}  // namespace
 
 void Snowflakes2::render(CRGB* leds) {
   static std::vector<Snowflake> snowflakes;

@@ -8,6 +8,11 @@
 // Layout: Left side 0-131, Left slope 132-213, Right slope 214-295, Right side 296-427
 // LED 0 = left bottom, LED 131 = left top, LED 296 = right top, LED 427 = right bottom
 
+// Helper types live in an anonymous namespace so they cannot clash with
+// same-named types in other pattern files (a clash is an ODR violation:
+// the linker silently keeps one file's methods for both).
+namespace {
+
 struct Blob {
   float position;      // Current position (float for smooth movement)
   float velocity;      // LEDs per frame
@@ -36,6 +41,8 @@ struct Blob {
     quarterBright.nscale8(64);
   }
 };
+
+}  // namespace
 
 void JumpingBlobs::render(CRGB* leds) {
   static std::vector<Blob> blobs;
