@@ -38,6 +38,7 @@ PATTERN_INSTANCE(Rainbow2)
 PATTERN_INSTANCE(Toby)
 PATTERN_INSTANCE(Toby2)
 PATTERN_INSTANCE(JumpingBlobs)
+PATTERN_INSTANCE(Daily)
 COMPLEX_PATTERN_INSTANCE(Wolfram135)
 COMPLEX_PATTERN_INSTANCE(Twinkles)
 COMPLEX_PATTERN_INSTANCE(TobyTwinkles)
@@ -67,4 +68,5 @@ COMPLEX_PATTERN_INSTANCE(TobyTwinkles)
   SEPARATOR X(Toby)                       \
   SEPARATOR X(Toby2)                      \
   SEPARATOR X(JumpingBlobs)               \
-  SEPARATOR X(TobyTwinkles)
+  SEPARATOR X(TobyTwinkles)               \
+  SEPARATOR X(Daily)

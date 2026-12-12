@@ -1,0 +1,12 @@
+[Unit]
+Description=Check for a new daily porch pattern
+
+[Timer]
+# The Claude task runs at 09:00; check every hour from 10:00 to 22:00 so a
+# late or retried run still lands the same day.
+OnCalendar=*-*-* 10..22:00:00
+RandomizedDelaySec=5min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

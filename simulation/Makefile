@@ -10,6 +10,9 @@ compile:
 		-o simulation.so \
 		${PROJ}/.pio/libdeps/seeed_xiao_esp32c3/FastLED/src/hsv2rgb.cpp \
 		${PROJ}/.pio/libdeps/seeed_xiao_esp32c3/FastLED/src/colorutils.cpp \
+		${PROJ}/.pio/libdeps/seeed_xiao_esp32c3/FastLED/src/noise.cpp \
+		${PROJ}/.pio/libdeps/seeed_xiao_esp32c3/FastLED/src/lib8tion.cpp \
+		${PROJ}/.pio/libdeps/seeed_xiao_esp32c3/FastLED/src/colorpalettes.cpp \
 		${PROJ}/.pio/libdeps/seeed_xiao_esp32c3/FastLED/src/fl/xymap.cpp \
 		${PROJ}/.pio/libdeps/seeed_xiao_esp32c3/FastLED/src/fl/ref.cpp \
 		${PROJ}/.pio/libdeps/seeed_xiao_esp32c3/FastLED/src/fl/screenmap.cpp \

@@ -1,0 +1,10 @@
+[Unit]
+Description=Flash the porch LEDs with the latest daily pattern
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=%h/.config/porch-update.env
+ExecStart=%h/porch-leds-daily/pi/porch-update.sh
+TimeoutStartSec=30min
