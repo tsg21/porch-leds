@@ -29,12 +29,11 @@ WiFi and MQTT credentials live in `include/secrets.h`, which is gitignored. To s
 
 # Simulation
 
-The `simulation/` folder contains python code to run a simulation of the real LED string. This is set up to use pipenv:
+The `simulation/` folder contains python code to run a simulation of the real LED string. This is set up to use [uv](https://docs.astral.sh/uv/):
 
 ```
 cd simulation
-pipenv install
-make && pipenv run python simulation.py
+make && uv run simulation.py
 ````
 
 The simulated pattern is controlled in `simulation.cpp`.

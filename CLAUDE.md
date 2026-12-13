@@ -28,8 +28,7 @@ The simulation allows testing patterns without hardware:
 
 ```bash
 cd simulation
-pipenv install
-make && pipenv run python simulation.py
+make && uv run simulation.py
 ```
 
 The pattern being simulated is controlled in `simulation/simulation.cpp`.

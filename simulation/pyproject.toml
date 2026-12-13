@@ -1,0 +1,11 @@
+[project]
+name = "porch-leds-simulation"
+version = "0.1.0"
+description = "Pygame simulation of the porch LED string"
+requires-python = ">=3.10"
+dependencies = [
+    "pygame",
+]
+
+[tool.uv]
+package = false

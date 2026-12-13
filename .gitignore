@@ -6,3 +6,4 @@
 **/*.so
 **/secrets.h
 daily/preview.png
+.venv
