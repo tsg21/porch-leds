@@ -84,6 +84,8 @@ void loop() {
   } while (totaElapsed < INTERVAL_MICROS);
   lastUpdateMicros = micros();
 
+  loopMqtt();
+
   if (loopCount++ > STATS_EVERY) {
 #ifdef PRINT_STATS
     ulong averageRenderElapsed = totalRenderElapsed / loopCount;

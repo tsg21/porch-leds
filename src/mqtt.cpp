@@ -2,6 +2,7 @@
 #include <AsyncMqttClient.h>
 #include <WiFi.h>
 #include <Arduino.h>
+#include <esp_timer.h>
 
 #include <functional>
 #include <iostream>
@@ -43,9 +44,67 @@ std::function<void(std::string)> onOptionChange;
 void connectToMqtt();
 void setupOTA();
 
+// Diagnostic sensors, so memory use can be watched from Home Assistant.
+// All values go out together as one JSON message on STATS_TOPIC, and each
+// sensor picks its own field with a value_template.
+#define STATS_TOPIC "homeassistant/sensor/porch_lights/stats"
+#define STATS_INTERVAL_MS 60000
+
+struct StatsSensor {
+  const char* key;   // JSON field and unique_id suffix
+  const char* name;  // Name shown in Home Assistant
+  const char* unit;
+  const char* deviceClass;  // nullptr for none
+};
+
+const StatsSensor statsSensors[] = {
+    {"free_heap", "Free heap", "B", "data_size"},
+    {"min_free_heap", "Lowest free heap since boot", "B", "data_size"},
+    {"max_alloc_heap", "Largest free heap block", "B", "data_size"},
+    {"uptime", "Uptime", "s", "duration"},
+};
+
+void sendStatsConfigurationMessages() {
+  char topic[96];
+  char payload[512];
+  for (const StatsSensor& sensor : statsSensors) {
+    snprintf(topic, sizeof(topic),
+             "homeassistant/sensor/porch_lights_%s/config", sensor.key);
+    char deviceClass[48] = "";
+    if (sensor.deviceClass) {
+      snprintf(deviceClass, sizeof(deviceClass), "\"device_class\": \"%s\",",
+               sensor.deviceClass);
+    }
+    snprintf(payload, sizeof(payload),
+             "{\"name\": \"%s\","
+             "\"state_topic\": \"" STATS_TOPIC "\","
+             "\"value_template\": \"{{ value_json.%s }}\","
+             "\"unit_of_measurement\": \"%s\","
+             "%s"
+             "\"state_class\": \"measurement\","
+             "\"entity_category\": \"diagnostic\","
+             "\"unique_id\": \"porch_lights_%s\","
+             "\"device\": {\"identifiers\": [\"porch_lights_001\"]}}",
+             sensor.name, sensor.key, sensor.unit, deviceClass, sensor.key);
+    mqttClient.publish(topic, QOS_1_AT_LEAST_ONCE, RETAIN, payload);
+  }
+}
+
+void publishStats() {
+  char payload[160];
+  snprintf(payload, sizeof(payload),
+           "{\"free_heap\": %u, \"min_free_heap\": %u, "
+           "\"max_alloc_heap\": %u, \"uptime\": %llu}",
+           (unsigned)ESP.getFreeHeap(), (unsigned)ESP.getMinFreeHeap(),
+           (unsigned)ESP.getMaxAllocHeap(),
+           (unsigned long long)(esp_timer_get_time() / 1000000));
+  mqttClient.publish(STATS_TOPIC, 0, false, payload);
+}
+
 void sendConfigurationMessage() {
   mqttClient.publish("homeassistant/select/porch_lights_mode/config",
                      QOS_1_AT_LEAST_ONCE, RETAIN, configuration_payload);
+  sendStatsConfigurationMessages();
 }
 
 void onMqttConnect(bool sessionPresent) {
@@ -61,6 +120,8 @@ void onMqttConnect(bool sessionPresent) {
 
   sendConfigurationMessage();
   Serial.println("Configured");
+
+  publishStats();
 }
 
 void onMqttDisconnect(AsyncMqttClientDisconnectReason reason) {
@@ -223,4 +284,14 @@ void start(std::function<void(std::string)> callback) {
   mqttClient.onMessage(onMqttMessage);
 
   WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+}
+
+// Called from loop(): publishes the diagnostic stats every STATS_INTERVAL_MS.
+void loopMqtt() {
+  static unsigned long lastStatsMillis = 0;
+  if (millis() - lastStatsMillis < STATS_INTERVAL_MS) return;
+  lastStatsMillis = millis();
+  if (mqttClient.connected()) {
+    publishStats();
+  }
 }
