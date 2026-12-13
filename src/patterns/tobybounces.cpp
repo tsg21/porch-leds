@@ -6,13 +6,13 @@
 
 #include "patterns.h"
 
-// Five balls bouncing under gravity on each vertical side of the porch.
+// Three balls bouncing under gravity on each vertical side of the porch.
 // Heights are measured in LEDs from the ground: a ball at height h is LED h
 // on the left, or LED (NUM_LEDS - 1 - h) on the right. The highest a ball can
 // go is the apex of the arch (height 213).
 //
 // Every ball starts red. Each time it reaches the ground there is a chance
-// (60% before green, 40% from green on) it bounces again and moves on to the
+// (60% before green, 45% from green on) it bounces again and moves on to the
 // next colour:
 //   red, orange, yellow, green, light blue, dark blue, bluey purple,
 //   reddy purple, rainbow
@@ -27,15 +27,17 @@
 
 namespace {
 
-constexpr int BALLS_PER_SIDE = 5;
+constexpr int BALLS_PER_SIDE = 3;
 constexpr int MAX_HEIGHT = NUM_LEDS / 2 - 1;  // 213, the apex
-constexpr float GRAVITY = 0.15f;              // LEDs per frame^2
-constexpr float MIN_KICK = 4.5f;              // Reaches height ~67
-constexpr float MAX_KICK = 7.9f;              // Reaches height ~208
+// Gravity and kick speeds are scaled together: lower gravity with
+// proportionally smaller kicks gives the same bounce heights, but slower
+constexpr float GRAVITY = 0.096f;             // LEDs per frame^2
+constexpr float MIN_KICK = 3.6f;              // Reaches height ~67
+constexpr float MAX_KICK = 6.32f;             // Reaches height ~208
 constexpr float BALL_RADIUS = 5.0f;           // Fades to black at this range
 constexpr float BIG_BALL_RADIUS = 2 * BALL_RADIUS;
 constexpr int EARLY_BOUNCE_PERCENT = 60;  // Red, orange and yellow balls
-constexpr int BOUNCE_PERCENT = 40;        // Green and everything after
+constexpr int BOUNCE_PERCENT = 45;        // Green and everything after
 constexpr uint8_t RAINBOW_BALL_HUE_STEP = 8;  // Hue change per frame
 
 // Hues evenly spaced around FastLED's rainbow colour wheel, which is tuned
